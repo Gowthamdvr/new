@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University Admissions Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#39E079", "background-light": "#f6f8f7", "background-dark": "#122017"}, fontFamily: {display: "Lexend"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-gray-800 bg-white dark:bg-[#101922] px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white cursor-pointer">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">school</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">University Admissions</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#">Academics</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Admissions</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#">Campus Life</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors leading-normal" href="#">Research</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#617589] flex border-none bg-[#f0f2f4] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f2f4] dark:bg-gray-800 focus:border-none h-full placeholder:text-[#617589] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-blue-600 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Apply Portal</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full">
+<!-- Breadcrumbs -->
+<div class="w-full max-w-[1200px] px-4 py-4 md:px-10">
+<div class="flex flex-wrap gap-2 items-center">
+<a class="text-[#617589] hover:text-primary text-sm font-medium leading-normal" href="#">Home</a>
+<span class="material-symbols-outlined text-[#617589] text-base">chevron_right</span>
+<a class="text-[#617589] hover:text-primary text-sm font-medium leading-normal" href="#">Admissions</a>
+<span class="material-symbols-outlined text-[#617589] text-base">chevron_right</span>
+<span class="text-[#111418] dark:text-white text-sm font-medium leading-normal">Undergraduate</span>
+</div>
+</div>
+<!-- Hero Section -->
+<div class="w-full max-w-[1200px] px-4 md:px-10 pb-10">
+<div class="@container">
+<div class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-start justify-end px-6 pb-10 md:px-10 relative overflow-hidden" data-alt="Students walking on a sunny university campus" style='background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVgIwGqSVLMI1StteMvh23kawhlsCSf3MqwbfRzqM6Jbb80EhikOfBkxdqq4MAiBX7n7Xh4E42CLbVc3GhvEImK2Eyrrimh533qvmiABphjRQAUt4hEtT4b-XQL28fcl-_p97kicv3WeNP5q6GWfHntECyDIjFbfy2l9osHx9x1S9AHQaFnAGO4Acf65bNS_FAFFyDBkSMb79p69Gc_WoTIRaIN67ly8E5GHeT3lk6VD1Z6-bvtMwnRyIJJ8pjMVPlfb8uKQ4bUHc");'>
+<div class="flex flex-col gap-2 text-left z-10 max-w-2xl">
+<span class="inline-block px-3 py-1 bg-primary text-white text-xs font-bold rounded-full w-fit mb-2">Applications Open for Fall 2024</span>
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">
+                                Begin Your Journey
+                            </h1>
+<h2 class="text-gray-100 text-lg font-normal leading-normal md:text-xl max-w-[600px]">
+                                Join a community of innovators, leaders, and thinkers. Discover your potential and shape the future with us.
+                            </h2>
+</div>
+<div class="flex flex-wrap gap-3 z-10">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 transition-colors text-white text-base font-bold shadow-lg shadow-blue-900/20">
+<span>Apply Now</span>
+</button>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-white hover:bg-gray-50 transition-colors text-[#111418] text-base font-bold">
+<span>Request Info</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="w-full bg-white dark:bg-[#15202b] py-12 border-y border-[#e5e7eb] dark:border-gray-800">
+<div class="max-w-[1200px] mx-auto px-4 md:px-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="flex flex-col gap-2 p-4 border-l-4 border-primary pl-6">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined">analytics</span>
+<p class="text-sm font-bold uppercase tracking-wider">Acceptance</p>
+</div>
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight">18%</p>
+<p class="text-[#617589] text-sm">Highly selective admission process</p>
+</div>
+<div class="flex flex-col gap-2 p-4 border-l-4 border-primary pl-6">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined">groups</span>
+<p class="text-sm font-bold uppercase tracking-wider">Ratio</p>
+</div>
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight">12:1</p>
+<p class="text-[#617589] text-sm">Student-to-faculty ratio</p>
+</div>
+<div class="flex flex-col gap-2 p-4 border-l-4 border-primary pl-6">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined">school</span>
+<p class="text-sm font-bold uppercase tracking-wider">Programs</p>
+</div>
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight">85+</p>
+<p class="text-[#617589] text-sm">Majors and minors offered</p>
+</div>
+<div class="flex flex-col gap-2 p-4 border-l-4 border-primary pl-6">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined">work</span>
+<p class="text-sm font-bold uppercase tracking-wider">Placement</p>
+</div>
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight">94%</p>
+<p class="text-[#617589] text-sm">Employed within 6 months</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area with Tabs -->
+<div class="w-full max-w-[1200px] px-4 md:px-10 py-12">
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Left Sidebar (Navigation) -->
+<div class="hidden lg:flex w-64 flex-col shrink-0 gap-2 sticky top-24 self-start">
+<p class="text-xs font-bold text-[#617589] uppercase tracking-wider px-3 mb-2">On this page</p>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="#requirements">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+                            Requirements
+                        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-[#111418] transition-colors font-medium" href="#deadlines">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                            Deadlines
+                        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-[#111418] transition-colors font-medium" href="#tuition">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                            Tuition &amp; Fees
+                        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-[#111418] transition-colors font-medium" href="#faq">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                            FAQ
+                        </a>
+</div>
+<!-- Right Content -->
+<div class="flex-1 flex flex-col gap-16">
+<!-- Mobile Tabs (Visible only on small screens) -->
+<div class="lg:hidden pb-3 sticky top-[73px] bg-background-light dark:bg-background-dark z-40 pt-2 -mx-4 px-4 overflow-x-auto">
+<div class="flex border-b border-[#dbe0e6] dark:border-gray-700 min-w-max">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-[#111418] dark:text-white pb-3 px-4" href="#requirements">
+<p class="text-sm font-bold">Requirements</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#617589] pb-3 px-4" href="#deadlines">
+<p class="text-sm font-bold">Deadlines</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#617589] pb-3 px-4" href="#tuition">
+<p class="text-sm font-bold">Tuition</p>
+</a>
+</div>
+</div>
+<!-- Requirements Section -->
+<section class="scroll-mt-28" id="requirements">
+<h3 class="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Admission Requirements</h3>
+<p class="text-[#617589] mb-8 text-lg">We look for students who will contribute to our community in meaningful ways. Our review process is holistic.</p>
+<div class="grid md:grid-cols-2 gap-6">
+<!-- Freshman Card -->
+<div class="bg-white dark:bg-[#15202b] rounded-xl p-6 border border-[#e5e7eb] dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<h4 class="text-xl font-bold mb-3 dark:text-white">First-Year Applicants</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">Common Application or Coalition App</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">Official High School Transcript</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">Two Teacher Recommendations</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">SAT/ACT Scores (Optional)</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-2.5 rounded-lg border border-[#dbe0e6] dark:border-gray-700 text-primary font-bold text-sm hover:bg-primary/5 transition-colors">
+                                        View Checklist
+                                    </button>
+</div>
+<!-- Transfer Card -->
+<div class="bg-white dark:bg-[#15202b] rounded-xl p-6 border border-[#e5e7eb] dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="h-12 w-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 mb-4">
+<span class="material-symbols-outlined text-2xl">swap_horiz</span>
+</div>
+<h4 class="text-xl font-bold mb-3 dark:text-white">Transfer Applicants</h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">Transfer Common Application</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">College Report from current institution</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">Minimum 3.0 GPA in college coursework</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-500 text-xl shrink-0 mt-0.5">check_circle</span>
+<span class="text-[#617589] text-sm">One Academic Evaluation</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-2.5 rounded-lg border border-[#dbe0e6] dark:border-gray-700 text-primary font-bold text-sm hover:bg-primary/5 transition-colors">
+                                        Transfer Guide
+                                    </button>
+</div>
+</div>
+</section>
+<!-- Deadlines Section -->
+<section class="scroll-mt-28" id="deadlines">
+<h3 class="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Dates &amp; Deadlines</h3>
+<div class="bg-white dark:bg-[#15202b] rounded-xl border border-[#e5e7eb] dark:border-gray-800 overflow-hidden">
+<!-- Early Action Row -->
+<div class="flex flex-col md:flex-row md:items-center p-6 border-b border-[#e5e7eb] dark:border-gray-800 gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold uppercase rounded">Recommended</span>
+<h4 class="text-lg font-bold dark:text-white">Early Action</h4>
+</div>
+<p class="text-[#617589] text-sm">Non-binding. Receive your decision earlier and have more time to decide.</p>
+</div>
+<div class="flex gap-8 md:px-8">
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold mb-1">Apply By</p>
+<p class="text-[#111418] dark:text-white font-bold text-lg">Nov 1</p>
+</div>
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold mb-1">Decision By</p>
+<p class="text-[#111418] dark:text-white font-bold text-lg">Jan 15</p>
+</div>
+</div>
+</div>
+<!-- Regular Decision Row -->
+<div class="flex flex-col md:flex-row md:items-center p-6 gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<h4 class="text-lg font-bold dark:text-white">Regular Decision</h4>
+</div>
+<p class="text-[#617589] text-sm">Standard application timeline. Decisions released in late March.</p>
+</div>
+<div class="flex gap-8 md:px-8">
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold mb-1">Apply By</p>
+<p class="text-[#111418] dark:text-white font-bold text-lg">Jan 15</p>
+</div>
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold mb-1">Decision By</p>
+<p class="text-[#111418] dark:text-white font-bold text-lg">Apr 1</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tuition Section -->
+<section class="scroll-mt-28" id="tuition">
+<h3 class="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Tuition &amp; Financial Aid</h3>
+<div class="bg-primary/5 rounded-xl p-6 mb-8 flex flex-col md:flex-row gap-6 items-center">
+<div class="flex-1">
+<h4 class="text-xl font-bold text-primary mb-2">Did you know?</h4>
+<p class="text-[#111418] dark:text-white text-sm leading-relaxed">
+                                        Over 70% of our students receive some form of financial aid. We are committed to making education affordable through scholarships, grants, and work-study programs.
+                                    </p>
+</div>
+<button class="shrink-0 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-600 transition-colors">
+                                    Estimate Cost
+                                </button>
+</div>
+<div class="overflow-x-auto rounded-xl border border-[#e5e7eb] dark:border-gray-800">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f0f2f4] dark:bg-gray-800 text-[#617589] text-xs uppercase tracking-wider">
+<th class="p-4 font-bold border-b dark:border-gray-700">Expense Category</th>
+<th class="p-4 font-bold border-b dark:border-gray-700 text-right">In-State</th>
+<th class="p-4 font-bold border-b dark:border-gray-700 text-right">Out-of-State</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-gray-800 bg-white dark:bg-[#15202b]">
+<tr>
+<td class="p-4 font-medium dark:text-white">Tuition &amp; Fees</td>
+<td class="p-4 text-right dark:text-white">$12,400</td>
+<td class="p-4 text-right dark:text-white">$36,200</td>
+</tr>
+<tr>
+<td class="p-4 font-medium dark:text-white">Housing &amp; Food</td>
+<td class="p-4 text-right dark:text-white">$14,500</td>
+<td class="p-4 text-right dark:text-white">$14,500</td>
+</tr>
+<tr>
+<td class="p-4 font-medium dark:text-white">Books &amp; Supplies</td>
+<td class="p-4 text-right dark:text-white">$1,200</td>
+<td class="p-4 text-right dark:text-white">$1,200</td>
+</tr>
+<tr class="bg-primary/5">
+<td class="p-4 font-bold text-primary">Total Estimated Cost</td>
+<td class="p-4 text-right font-bold text-primary">$28,100</td>
+<td class="p-4 text-right font-bold text-primary">$51,900</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="scroll-mt-28" id="faq">
+<h3 class="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Frequently Asked Questions</h3>
+<div class="flex flex-col gap-4">
+<details class="group bg-white dark:bg-[#15202b] p-4 rounded-lg border border-[#e5e7eb] dark:border-gray-800 cursor-pointer">
+<summary class="flex items-center justify-between font-bold text-lg dark:text-white list-none">
+                                        Can I defer my admission?
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-[#617589] mt-3 leading-relaxed">
+                                        Yes, accepted students may request to defer their enrollment for up to one year (two semesters) to pursue a gap year experience.
+                                    </p>
+</details>
+<details class="group bg-white dark:bg-[#15202b] p-4 rounded-lg border border-[#e5e7eb] dark:border-gray-800 cursor-pointer">
+<summary class="flex items-center justify-between font-bold text-lg dark:text-white list-none">
+                                        Is on-campus housing guaranteed?
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-[#617589] mt-3 leading-relaxed">
+                                        Housing is guaranteed for all first-year students. About 90% of undergraduates choose to live on campus for all four years.
+                                    </p>
+</details>
+<details class="group bg-white dark:bg-[#15202b] p-4 rounded-lg border border-[#e5e7eb] dark:border-gray-800 cursor-pointer">
+<summary class="flex items-center justify-between font-bold text-lg dark:text-white list-none">
+                                        Do you offer interviews?
+                                        <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="text-[#617589] mt-3 leading-relaxed">
+                                        Interviews are optional but recommended. They are conducted by alumni volunteers and provide a great opportunity for you to learn more about the university.
+                                    </p>
+</details>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Pre-Footer CTA -->
+<div class="w-full bg-[#101922] py-20 px-4 mt-12 relative overflow-hidden">
+<!-- Abstract decorative circle -->
+<div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-[800px] mx-auto text-center relative z-10">
+<h2 class="text-white text-3xl md:text-5xl font-black mb-6 tracking-tight">Ready to shape your future?</h2>
+<p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">Don't miss the chance to join our vibrant community. The application process is simple and we are here to help.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary hover:bg-blue-600 text-white font-bold h-14 px-8 rounded-lg text-lg transition-transform hover:scale-105">
+                            Start Application
+                        </button>
+<button class="bg-transparent border-2 border-white/20 hover:bg-white/10 text-white font-bold h-14 px-8 rounded-lg text-lg transition-colors">
+                            Contact Admissions
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-[#101922] border-t border-[#f0f2f4] dark:border-gray-800 pt-16 pb-8 px-10">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between gap-10">
+<div class="flex flex-col gap-4 max-w-xs">
+<div class="flex items-center gap-2 text-[#111418] dark:text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-4xl">school</span>
+</div>
+<span class="text-xl font-bold">University</span>
+</div>
+<p class="text-[#617589] text-sm leading-relaxed">
+                        Empowering the next generation of leaders through world-class education and research.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-12 sm:gap-20">
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-[#111418] dark:text-white">Admissions</h5>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Undergraduate</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Graduate</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">International</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Tuition &amp; Aid</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-[#111418] dark:text-white">Resources</h5>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Campus Map</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Virtual Tour</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">Career Center</a>
+<a class="text-[#617589] hover:text-primary text-sm" href="#">News</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-bold text-[#111418] dark:text-white">Contact</h5>
+<div class="flex items-center gap-2 text-[#617589] text-sm">
+<span class="material-symbols-outlined text-base">call</span>
+                            (555) 123-4567
+                        </div>
+<div class="flex items-center gap-2 text-[#617589] text-sm">
+<span class="material-symbols-outlined text-base">mail</span>
+                            admissions@university.edu
+                        </div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-16 pt-8 border-t border-[#f0f2f4] dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[#617589]">
+<p>© 2024 University Admissions. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

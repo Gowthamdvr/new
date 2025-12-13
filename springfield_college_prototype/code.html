@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Springfield College Prototype</title>
+    
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Lexend', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+    <!-- React Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white overflow-x-hidden">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- Setup & Utilities ---
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Shared Components ---
+
+        // A reusable Navigation Component to ensure consistent linkage across the prototype
+        const Navigation = () => {
+            const navigate = useNavigate();
+            const location = useLocation();
+            
+            // Helper to determine active state
+            const isActive = (path) => location.pathname === path;
+            const linkClass = (path) => `text-sm font-medium leading-normal transition-colors cursor-pointer ${isActive(path) ? 'text-primary font-bold' : 'text-[#111418] dark:text-white hover:text-primary'}`;
+
+            return (
+                <nav className="sticky top-0 z-50 w-full bg-white dark:bg-[#1a2632] border-b border-[#f0f2f4] dark:border-[#2a3b4d]">
+                    <div className="px-6 lg:px-10 flex items-center justify-between h-20 max-w-[1440px] mx-auto">
+                        <div className="flex items-center gap-8">
+                            <Link to="/" className="flex items-center gap-3 text-[#111418] dark:text-white group">
+                                <div className="size-10 flex items-center justify-center bg-primary/10 rounded-lg text-primary">
+                                    <span className="material-symbols-outlined text-3xl">school</span>
+                                </div>
+                                <h2 className="text-xl font-bold leading-tight tracking-[-0.015em] group-hover:text-primary transition-colors">Springfield College</h2>
+                            </Link>
+                            <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+                                <Link to="/about" className={linkClass('/about')}>About</Link>
+                                <Link to="/academics" className={linkClass('/academics')}>Academics</Link>
+                                <Link to="/admissions" className={linkClass('/admissions')}>Admissions</Link>
+                                <Link to="/student-life" className={linkClass('/student-life')}>Student Life</Link>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-4 lg:gap-6">
+                            <button 
+                                onClick={() => navigate('/admissions')}
+                                className="flex items-center justify-center h-10 px-6 bg-primary hover:bg-blue-600 text-white text-sm font-bold rounded-full transition-colors"
+                            >
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="bg-[#111418] dark:bg-[#0b1116] text-white pt-16 pb-8">
+                <div className="container mx-auto px-6 max-w-[1200px]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2 mb-4">
+                                <div className="size-8 flex items-center justify-center bg-primary rounded text-white">
+                                    <span className="material-symbols-outlined text-xl">school</span>
+                                </div>
+                                <span className="text-xl font-bold">Springfield College</span>
+                            </div>
+                            <p className="text-gray-400 text-sm leading-relaxed">
+                                123 College Avenue<br/>
+                                Springfield, ST 12345<br/>
+                                (555) 123-4567
+                            </p>
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-lg mb-4">Admissions</h3>
+                            <ul className="space-y-2 text-sm text-gray-400">
+                                <li><Link to="/admissions" className="hover:text-primary transition-colors">Undergraduate</Link></li>
+                                <li><Link to="/admissions" className="hover:text-primary transition-colors">Apply Now</Link></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-lg mb-4">Academics</h3>
+                            <ul className="space-y-2 text-sm text-gray-400">
+                                <li><Link to="/academics" className="hover:text-primary transition-colors">Majors & Minors</Link></li>
+                                <li><Link to="/academics" className="hover:text-primary transition-colors">Schools & Colleges</Link></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-lg mb-4">Life</h3>
+                            <ul className="space-y-2 text-sm text-gray-400">
+                                <li><Link to="/student-life" className="hover:text-primary transition-colors">Clubs & Orgs</Link></li>
+                                <li><Link to="/student-life" className="hover:text-primary transition-colors">Housing</Link></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <p className="text-sm text-gray-500">© 2024 Springfield College. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // --- Page Components ---
+
+        // Screen 3: Homepage (ID: 8a1c5eaa5e064bc38a37cafeaef1cc4a)
+        const HomePage = () => {
+            const navigate = useNavigate();
+
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navigation />
+                    
+                    {/* Hero Section */}
+                    <header className="relative w-full min-h-[600px] flex items-center justify-center bg-cover bg-center overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4vX9HeG7RChM9RREtNUWavab0FtZt8Z_azI-dRRdNOLEiLZOsgDFnpNrl8PMTX1qti2E1uKEx4Z5AqywZsIJI4AA7_Y7d1E8i82MIAfEmKdoESy2VCtSiEX4CUWDwho_e9GmYUZoPM7GzgQP3aJvZS5nZTYlxbNqMKpgwLexb4psnTcV4yaN0tPloYlg4QesxYupdwui8v9YZ8lkF3Hgneksm3wobpY1VopiTnhvtzRK7G-6zk3eTtlzgdLzk7_pE_rz3tVTJwe4")'}}>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div className="relative container mx-auto px-6 py-20 text-center max-w-4xl z-10">
+                            <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-[-0.033em] mb-6 drop-shadow-md">
+                                Shape Your Future at Springfield
+                            </h1>
+                            <p className="text-white/90 text-lg md:text-xl font-normal leading-relaxed mb-10 max-w-2xl mx-auto drop-shadow-sm">
+                                Innovating education for a changing world. Discover a community dedicated to your growth, success, and impact.
+                            </p>
+                            <div className="flex flex-wrap gap-4 justify-center">
+                                <button onClick={() => navigate('/admissions')} className="h-12 px-8 bg-primary hover:bg-blue-600 text-white text-base font-bold rounded-lg transition-transform hover:scale-105 shadow-lg shadow-blue-900/20">
+                                    Apply Today
+                                </button>
+                                <button className="h-12 px-8 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white text-base font-bold rounded-lg transition-colors">
+                                    Virtual Tour
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Stats Section */}
+                    <section className="relative -mt-16 z-20 px-6">
+                        <div className="max-w-[1024px] mx-auto bg-white dark:bg-[#1a2632] rounded-xl shadow-xl border border-[#e5e7eb] dark:border-[#2a3b4d] overflow-hidden">
+                            <div className="flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-[#e5e7eb] dark:divide-[#2a3b4d]">
+                                <div className="flex-1 p-8 text-center group hover:bg-primary/5 transition-colors cursor-default">
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">Student-Faculty Ratio</p>
+                                    <p className="text-primary text-4xl lg:text-5xl font-black leading-tight">15:1</p>
+                                </div>
+                                <div className="flex-1 p-8 text-center group hover:bg-primary/5 transition-colors cursor-default">
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">Job Placement Rate</p>
+                                    <p className="text-primary text-4xl lg:text-5xl font-black leading-tight">98%</p>
+                                </div>
+                                <div className="flex-1 p-8 text-center group hover:bg-primary/5 transition-colors cursor-default">
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">Students Receiving Aid</p>
+                                    <p className="text-primary text-4xl lg:text-5xl font-black leading-tight">85%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Main Content Area */}
+                    <main className="container mx-auto px-6 py-16 lg:py-24 max-w-[1200px] space-y-24">
+                        {/* Mission & About */}
+                        <section className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                            <div className="space-y-6">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-primary text-xs font-bold uppercase tracking-wide">
+                                    <span className="material-symbols-outlined text-sm">flag</span>
+                                    Our Mission
+                                </div>
+                                <h2 className="text-[#111418] dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">
+                                    Dedicated to academic excellence and community impact since 1950.
+                                </h2>
+                                <p className="text-[#617589] dark:text-gray-300 text-lg leading-relaxed">
+                                    We strive to create an inclusive environment for all learners. Our curriculum is designed to challenge, inspire, and prepare you for the complexities of the modern workforce while fostering a deep sense of social responsibility.
+                                </p>
+                                <div className="pt-2">
+                                    <Link to="/about" className="inline-flex items-center gap-2 text-primary font-bold hover:text-blue-700 hover:gap-3 transition-all">
+                                        Learn About Our History
+                                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </Link>
+                                </div>
+                            </div>
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group">
+                                <div className="absolute inset-0 bg-primary/20 mix-blend-multiply group-hover:bg-transparent transition-colors duration-500"></div>
+                                <img alt="Students" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ogbnirnk6CMYaopYUUZMG9orM1yUQD65iwIP7_eqWI6rUcSwKjiDbK36yhVnoMgXxAexZAZRFUQFFGZnVIVSaAPPhNNqI9zWdChev4vOJePWIwXVKr4-kPrMNSO1__ecGczkbiLEaCeDFFUXrI8e3Jjp6J0XWKxzcJUMF3xQKOaXkpJ4j2BUTLp6RGMwhyxlQ9KNSfH0KcXKbzocpHWekVvaV18L2oFIxR5HF3fJQSmXqqe83ChtERBmUpwMUOMS61wPLAdKuGg"/>
+                            </div>
+                        </section>
+
+                        {/* Quick Links Grid */}
+                        <section>
+                            <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+                                <div>
+                                    <h2 className="text-[#111418] dark:text-white text-3xl font-bold leading-tight mb-3">Quick Links</h2>
+                                    <p className="text-[#617589] dark:text-gray-400">Access the most popular resources for students and faculty.</p>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <Link to="/academics" className="group flex flex-col p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2a3b4d] bg-white dark:bg-[#1a2632] hover:shadow-lg hover:border-primary/50 transition-all duration-300">
+                                    <div className="mb-4 w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                        <span className="material-symbols-outlined text-3xl">school</span>
+                                    </div>
+                                    <h3 className="text-[#111418] dark:text-white text-lg font-bold mb-2">Find a Major</h3>
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm">Explore our 50+ undergraduate programs.</p>
+                                </Link>
+                                <Link to="/admissions" className="group flex flex-col p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2a3b4d] bg-white dark:bg-[#1a2632] hover:shadow-lg hover:border-primary/50 transition-all duration-300">
+                                    <div className="mb-4 w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                        <span className="material-symbols-outlined text-3xl">payments</span>
+                                    </div>
+                                    <h3 className="text-[#111418] dark:text-white text-lg font-bold mb-2">Financial Aid</h3>
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm">Scholarships, grants, and loan info.</p>
+                                </Link>
+                                <Link to="/student-life" className="group flex flex-col p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2a3b4d] bg-white dark:bg-[#1a2632] hover:shadow-lg hover:border-primary/50 transition-all duration-300">
+                                    <div className="mb-4 w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                        <span className="material-symbols-outlined text-3xl">sports_soccer</span>
+                                    </div>
+                                    <h3 className="text-[#111418] dark:text-white text-lg font-bold mb-2">Campus Life</h3>
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm">Join clubs, sports teams, and discover housing.</p>
+                                </Link>
+                                <div className="group flex flex-col p-6 rounded-xl border border-[#dbe0e6] dark:border-[#2a3b4d] bg-white dark:bg-[#1a2632] hover:shadow-lg hover:border-primary/50 transition-all duration-300 cursor-default">
+                                    <div className="mb-4 w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                                        <span className="material-symbols-outlined text-3xl">local_library</span>
+                                    </div>
+                                    <h3 className="text-[#111418] dark:text-white text-lg font-bold mb-2">Library</h3>
+                                    <p className="text-[#617589] dark:text-gray-400 text-sm">Access research databases and study rooms.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 2: About Us (ID: 419545c6fd2e4eecb256851420ddad67)
+        const AboutPage = () => {
+            const navigate = useNavigate();
+
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navigation />
+                    <div className="flex flex-1 justify-center py-5 px-4 md:px-40">
+                        <div className="layout-content-container flex flex-col max-w-[960px] flex-1 gap-12">
+                            {/* Hero */}
+                            <div className="@container">
+                                <div className="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-center justify-center p-4 relative overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDtrGEAl6ZYpGPLrt3GoS07zy78sLMtIFjoI_XS08oM4cIF0YC5vR9y8-OPfg4lB5zheYQ4eL9bla8y9jrkaQHtQpzavTkG5lk0SS3uZ9PJVZ9yLlsBcAMduL5QJhGrFzfH_wyqTgKJFZCEEnyDIvbqXZo3Otvmy26EM9Oq4Gulqze7sooDreZcwbDejsvIfo3JUlGHXugoj8iv5UdSGMIwmjTsmRBQOho3Xi7TIrt_0H-DEilUoM0tjmOiolJU-Khw5ZWWpbGhek0")'}}>
+                                    <div className="flex flex-col gap-2 text-center z-10 max-w-[700px]">
+                                        <h1 className="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">Shaping the Future Since 1902</h1>
+                                        <h2 className="text-gray-200 text-base font-normal leading-normal md:text-xl mt-4">Empowering students to achieve excellence in education, character, and community leadership for over a century.</h2>
+                                    </div>
+                                    <div className="flex gap-4 z-10 mt-4">
+                                        <button onClick={() => navigate('/admissions')} className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all">Plan a Visit</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* Mission */}
+                            <div className="flex flex-col gap-10 py-4">
+                                <div className="flex flex-col gap-4 text-center md:text-left">
+                                    <h2 className="text-[#111418] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-2 border-b border-gray-200 dark:border-gray-700">Our Identity</h2>
+                                    <div className="flex flex-col md:flex-row gap-8 items-start mt-4">
+                                        <div className="flex-1">
+                                            <h1 className="text-[#111418] dark:text-white tracking-tight text-3xl font-bold leading-tight md:text-4xl mb-4">Mission & Vision</h1>
+                                            <p className="text-[#617589] dark:text-gray-300 text-base font-normal leading-relaxed">At Springfield College, we believe education is the foundation of a progressive society. Our guiding principles drive every decision we make, from curriculum development to campus expansion.</p>
+                                        </div>
+                                        <div className="flex-1 grid grid-cols-1 gap-4 w-full">
+                                            <div className="flex gap-4 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-[#1a2632] p-5 shadow-sm">
+                                                <div className="text-primary bg-primary/10 p-3 rounded-full h-fit"><span className="material-symbols-outlined">menu_book</span></div>
+                                                <div className="flex flex-col gap-2"><h2 className="text-[#111418] dark:text-white text-lg font-bold">Our Mission</h2><p className="text-[#617589] dark:text-gray-400 text-sm">To provide a transformative educational experience that empowers students to lead with integrity.</p></div>
+                                            </div>
+                                            <div className="flex gap-4 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-[#1a2632] p-5 shadow-sm">
+                                                <div className="text-primary bg-primary/10 p-3 rounded-full h-fit"><span className="material-symbols-outlined">visibility</span></div>
+                                                <div className="flex flex-col gap-2"><h2 className="text-[#111418] dark:text-white text-lg font-bold">Our Vision</h2><p className="text-[#617589] dark:text-gray-400 text-sm">To be a globally recognized institution known for innovation, inclusivity, and academic excellence.</p></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Core Values */}
+                            <div className="flex flex-col gap-6">
+                                <h2 className="text-[#111418] dark:text-white text-[22px] font-bold pb-2 border-b border-gray-200 dark:border-gray-700">Core Values</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="bg-white dark:bg-[#1a2632] p-6 rounded-lg shadow-sm border-t-4 border-primary">
+                                        <div className="mb-4 text-primary"><span className="material-symbols-outlined text-4xl">verified</span></div>
+                                        <h3 className="text-xl font-bold text-[#111418] dark:text-white mb-2">Integrity</h3>
+                                        <p className="text-[#617589] dark:text-gray-400 text-sm">We uphold the highest ethical standards in all our actions.</p>
+                                    </div>
+                                    <div className="bg-white dark:bg-[#1a2632] p-6 rounded-lg shadow-sm border-t-4 border-primary">
+                                        <div className="mb-4 text-primary"><span className="material-symbols-outlined text-4xl">lightbulb</span></div>
+                                        <h3 className="text-xl font-bold text-[#111418] dark:text-white mb-2">Innovation</h3>
+                                        <p className="text-[#617589] dark:text-gray-400 text-sm">We embrace new ideas and creative solutions.</p>
+                                    </div>
+                                    <div className="bg-white dark:bg-[#1a2632] p-6 rounded-lg shadow-sm border-t-4 border-primary">
+                                        <div className="mb-4 text-primary"><span className="material-symbols-outlined text-4xl">diversity_3</span></div>
+                                        <h3 className="text-xl font-bold text-[#111418] dark:text-white mb-2">Inclusivity</h3>
+                                        <p className="text-[#617589] dark:text-gray-400 text-sm">We celebrate diversity and strive to create a welcoming community.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Leadership */}
+                            <div className="flex flex-col gap-8 pb-10">
+                                <div className="flex justify-between items-end border-b border-gray-200 dark:border-gray-700 pb-2">
+                                    <h2 className="text-[#111418] dark:text-white text-[22px] font-bold">College Leadership</h2>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    {[
+                                        { name: "Dr. James Wilson", role: "President", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvIGMUgPp7XCQEyoR9pdxkQtvPLWFCKaffOIKyAuU5YuXUCiVdQJ90OaRbrRMGgpO0jShKEB6hs7JM1v9JJRS3SULLWB3GZRKb0Or17Nk5bEGw3kwegVwjHzS9ITpXkEeFSV-vfOI1X0kb54WIUre2SMSYK__oNBsjMQ8kOa63_Er4m0kb1MOl5wq2aE8X97DC5Wc_Y5Babj5b4YmchQaWtPHU37OE4bs2gZPYMv21FJ6_O5NM_PzWEvLGas56h6JQXIyLbsxBRnA" },
+                                        { name: "Sarah Jenkins", role: "Dean of Students", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA4RbyMHwmQlCs3hQct3T38iIE2T9HmYdEqj0lv-z0REZpCd1Z9bk_4GS96IoYDtiMPJj8hciPtvnrqLDxE5VJMhzeEktdcwdH3LEfo2XHakZYqd7qW91e5tAXyfghLBvntINITUt-EaSezs199YzFhS6Tor3j97JwOcsgB458RJmRq3uc4D55rq84oLXzPEDCVXyaUVeofjet4ngE7VhyXSHEXwtYZmNyINGtgVt-OHxwj7wXU8nCZ7r_Snhq9vzG03igRNIdH7xk" },
+                                        { name: "Michael Chen", role: "Provost", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuClZBRW052EiYdLVTXzFQJxWOe1Lx1W1NJmLYq4iIdK63eb2cYn1J5R73Vcl7lZRgl13kymLn1prT_Zf6duLA4K18B4zLaQpzNRT3thJTTFewRMrWQu7Iapbx13IOn622ew0DzAPxgFVZyoUD2wzOaHsUuDKL6Y1dnd_dIv7HPVBtJYP2gj_c9TNwaIIgiZq090d60vNPXvppDkucqUg9onTWggJ-DyQeYWS5WLqWVDPHPdPuQOTcKAP1f_MmYZUtecebL_980tc2o" },
+                                        { name: "Dr. Elena Rodriguez", role: "Head of Admissions", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBWR5VPiJRVAQgOE8LNi0kSasxCo72P16989zkHeG9rRfLxWsrIzTALg0zDpBhyNF1-9Zkx2Zy4Wlk9BdVHG9GQoCkm8eS-sijljwh2kMdfXfp8bOvxR_8Z4eURH4hxFGBAVtYNbQjoDDmDOSup6eRGDOjl0PG5hGovQY3QmgCdPhC4HPCz8Yxw0PcPkFlk95gN7VqX1YsYyx6RLljk6DIwyMx2GIeOk-9pv91FsarTfm4Ljei2HMur5zhoc-UMPLS2TLqHyk2068Y" }
+                                    ].map((person, i) => (
+                                        <div key={i} className="flex flex-col items-center text-center p-4 bg-white dark:bg-[#1a2632] rounded-xl border border-[#dbe0e6] dark:border-gray-700">
+                                            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-primary/20">
+                                                <img alt={person.name} className="w-full h-full object-cover" src={person.img} />
+                                            </div>
+                                            <h3 className="text-base font-bold text-[#111418] dark:text-white">{person.name}</h3>
+                                            <p className="text-primary text-xs font-semibold uppercase tracking-wide mb-3">{person.role}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 1: Academics (ID: 3d2db79044d640ad9c626e6a93c77774)
+        const AcademicsPage = () => {
+            const [searchTerm, setSearchTerm] = useState("");
+
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navigation />
+                    <div className="flex flex-col items-center">
+                        {/* Hero Section */}
+                        <div className="w-full flex justify-center bg-white dark:bg-background-dark pb-8">
+                            <div className="w-full max-w-[960px] px-4 md:px-10 lg:px-0">
+                                <div className="pt-5">
+                                    <div className="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-lg items-center justify-center p-8 relative overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3qpeSplTEl1qO_-aNbl8UiVjm_vIAU5nPgIZACZWcUtRBYzACp_4vGvmo5NXI0x-a2lH64JriCVFOy5lyffOX9nI4LOWAqD0sH7WfEfqNvoWWLKLK_arm4Y20YWEJ69r632zBb-Y_3EhW-2d8KWiCkmG6LfGwxzEUB0if5h3BZUwnKkPm-RJZ6Om86DUwswp2fwBpS-itxs9fwXU5BjOHNPLSuDertyX5Pul287DjHAVXEVVgahADynAB3BKdMSEndTe_lHEJ8Ag")'}}>
+                                        <div className="flex flex-col gap-2 text-center z-10 max-w-[700px]">
+                                            <h1 className="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">Define Your Future</h1>
+                                            <h2 className="text-white text-base font-normal leading-normal md:text-lg mt-2 opacity-90">Explore over 80 majors and minors, engage in groundbreaking research, and find the path that's right for you.</h2>
+                                        </div>
+                                        <label className="flex flex-col min-w-40 h-14 w-full max-w-[580px] z-10 mt-4 shadow-xl">
+                                            <div className="flex w-full flex-1 items-stretch rounded-lg h-full">
+                                                <div className="text-[#617589] flex border border-[#dbe0e6] bg-white items-center justify-center pl-[20px] rounded-l-lg border-r-0">
+                                                    <span className="material-symbols-outlined text-[#617589]">search</span>
+                                                </div>
+                                                <input 
+                                                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] focus:outline-0 focus:ring-0 border border-[#dbe0e6] bg-white focus:border-[#dbe0e6] h-full placeholder:text-[#617589] px-[15px] rounded-r-none border-r-0 pr-2 rounded-l-none border-l-0 pl-2 text-sm font-normal"
+                                                    placeholder="Search for majors, minors, or departments"
+                                                    value={searchTerm}
+                                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                                />
+                                                <div className="flex items-center justify-center rounded-r-lg border-l-0 border border-[#dbe0e6] bg-white pr-[7px]">
+                                                    <button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold leading-normal hover:bg-primary/90 transition-colors">Search</button>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Department Cards */}
+                        <div className="w-full flex justify-center bg-white dark:bg-background-dark pt-8 pb-12">
+                            <div className="w-full max-w-[960px] px-4 md:px-10 lg:px-0">
+                                <h2 className="text-[#111418] dark:text-white text-[28px] font-bold mb-6">Explore by School</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {[
+                                        { title: "Arts & Humanities", icon: "palette", desc: "History, Philosophy, English, Visual Arts, and Music." },
+                                        { title: "Natural Sciences", icon: "biotech", desc: "Biology, Chemistry, Physics, and Environmental Science." },
+                                        { title: "Engineering", icon: "precision_manufacturing", desc: "Computer Science, Mechanical, Civil, and Electrical Engineering." },
+                                        { title: "Business & Finance", icon: "trending_up", desc: "Marketing, Economics, Accounting, and Global Business." },
+                                        { title: "Health Sciences", icon: "medical_services", desc: "Nursing, Public Health, Pharmacy, and Kinesiology." },
+                                        { title: "Social Sciences", icon: "gavel", desc: "Psychology, Sociology, Political Science, and Anthropology." }
+                                    ].map((card, i) => (
+                                        <div key={i} className="group flex flex-col gap-4 rounded-lg border border-[#dbe0e6] dark:border-[#2d3748] p-5 bg-white dark:bg-[#1a202c] hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer">
+                                            <div className="flex items-center justify-between">
+                                                <div className="size-12 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-primary">
+                                                    <span className="material-symbols-outlined">{card.icon}</span>
+                                                </div>
+                                                <span className="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">arrow_forward</span>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-lg font-bold text-[#111418] dark:text-white mb-1">{card.title}</h3>
+                                                <p className="text-sm text-[#617589] dark:text-gray-400 line-clamp-2">{card.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 4: Admissions (ID: d99079aa65624111b37033eb43a4781d)
+        const AdmissionsPage = () => {
+            const [activeTab, setActiveTab] = useState('requirements');
+            
+            // Simple tab handler for the main content area
+            const scrollToSection = (id) => {
+                setActiveTab(id);
+                const element = document.getElementById(id);
+                if (element) element.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navigation />
+                    <main className="flex-1 flex flex-col items-center w-full">
+                         {/* Breadcrumbs */}
+                        <div className="w-full max-w-[1200px] px-4 py-4 md:px-10">
+                            <div className="flex flex-wrap gap-2 items-center">
+                                <Link to="/" className="text-[#617589] hover:text-primary text-sm font-medium leading-normal">Home</Link>
+                                <span className="material-symbols-outlined text-[#617589] text-base">chevron_right</span>
+                                <span className="text-[#111418] dark:text-white text-sm font-medium leading-normal">Admissions</span>
+                            </div>
+                        </div>
+
+                        {/* Hero Section */}
+                        <div className="w-full max-w-[1200px] px-4 md:px-10 pb-10">
+                            <div className="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-start justify-end px-6 pb-10 md:px-10 relative overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVgIwGqSVLMI1StteMvh23kawhlsCSf3MqwbfRzqM6Jbb80EhikOfBkxdqq4MAiBX7n7Xh4E42CLbVc3GhvEImK2Eyrrimh533qvmiABphjRQAUt4hEtT4b-XQL28fcl-_p97kicv3WeNP5q6GWfHntECyDIjFbfy2l9osHx9x1S9AHQaFnAGO4Acf65bNS_FAFFyDBkSMb79p69Gc_WoTIRaIN67ly8E5GHeT3lk6VD1Z6-bvtMwnRyIJJ8pjMVPlfb8uKQ4bUHc")'}}>
+                                <div className="flex flex-col gap-2 text-left z-10 max-w-2xl">
+                                    <span className="inline-block px-3 py-1 bg-primary text-white text-xs font-bold rounded-full w-fit mb-2">Applications Open for Fall 2024</span>
+                                    <h1 className="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">Begin Your Journey</h1>
+                                    <h2 className="text-gray-100 text-lg font-normal leading-normal md:text-xl max-w-[600px]">Join a community of innovators, leaders, and thinkers. Discover your potential and shape the future with us.</h2>
+                                </div>
+                                <div className="flex flex-wrap gap-3 z-10">
+                                    <button className="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary hover:bg-blue-600 transition-colors text-white text-base font-bold shadow-lg shadow-blue-900/20">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Stats Section */}
+                        <div className="w-full bg-white dark:bg-[#15202b] py-12 border-y border-[#e5e7eb] dark:border-gray-800">
+                            <div className="max-w-[1200px] mx-auto px-4 md:px-10">
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                    {[
+                                        { icon: 'analytics', label: 'Acceptance', val: '18%', sub: 'Highly selective' },
+                                        { icon: 'groups', label: 'Ratio', val: '12:1', sub: 'Student-to-faculty' },
+                                        { icon: 'school', label: 'Programs', val: '85+', sub: 'Majors and minors' },
+                                        { icon: 'work', label: 'Placement', val: '94%', sub: 'Employed in 6mo' }
+                                    ].map((stat, i) => (
+                                        <div key={i} className="flex flex-col gap-2 p-4 border-l-4 border-primary pl-6">
+                                            <div className="flex items-center gap-2 text-primary mb-1">
+                                                <span className="material-symbols-outlined">{stat.icon}</span>
+                                                <p className="text-sm font-bold uppercase tracking-wider">{stat.label}</p>
+                                            </div>
+                                            <p className="text-[#111418] dark:text-white text-4xl font-black leading-tight">{stat.val}</p>
+                                            <p className="text-[#617589] text-sm">{stat.sub}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Info Tabs & Content */}
+                        <div className="w-full max-w-[1200px] px-4 md:px-10 py-12">
+                            <div className="flex flex-col lg:flex-row gap-12">
+                                {/* Sidebar Nav */}
+                                <div className="hidden lg:flex w-64 flex-col shrink-0 gap-2 sticky top-24 self-start">
+                                    <p className="text-xs font-bold text-[#617589] uppercase tracking-wider px-3 mb-2">On this page</p>
+                                    {[
+                                        { id: 'requirements', icon: 'assignment', label: 'Requirements' },
+                                        { id: 'deadlines', icon: 'calendar_month', label: 'Deadlines' },
+                                        { id: 'tuition', icon: 'payments', label: 'Tuition & Fees' },
+                                        { id: 'faq', icon: 'help', label: 'FAQ' }
+                                    ].map(item => (
+                                        <button 
+                                            key={item.id}
+                                            onClick={() => scrollToSection(item.id)}
+                                            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors font-medium ${activeTab === item.id ? 'bg-primary/10 text-primary' : 'text-[#617589] hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-[#111418]'}`}
+                                        >
+                                            <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                                            {item.label}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {/* Content */}
+                                <div className="flex-1 flex flex-col gap-16">
+                                    <section id="requirements" className="scroll-mt-28">
+                                        <h3 className="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Admission Requirements</h3>
+                                        <div className="grid md:grid-cols-2 gap-6">
+                                            <div className="bg-white dark:bg-[#15202b] rounded-xl p-6 border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+                                                <h4 className="text-xl font-bold mb-3 dark:text-white">First-Year Applicants</h4>
+                                                <ul className="space-y-3">
+                                                    {["Common Application", "High School Transcript", "Two Recommendations", "SAT/ACT (Optional)"].map((req, i) => (
+                                                        <li key={i} className="flex items-start gap-3">
+                                                            <span className="material-symbols-outlined text-green-500 text-xl">check_circle</span>
+                                                            <span className="text-[#617589] text-sm">{req}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            <div className="bg-white dark:bg-[#15202b] rounded-xl p-6 border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+                                                <h4 className="text-xl font-bold mb-3 dark:text-white">Transfer Applicants</h4>
+                                                <ul className="space-y-3">
+                                                    {["Transfer Common Application", "College Report", "Min 3.0 GPA", "One Academic Evaluation"].map((req, i) => (
+                                                        <li key={i} className="flex items-start gap-3">
+                                                            <span className="material-symbols-outlined text-green-500 text-xl">check_circle</span>
+                                                            <span className="text-[#617589] text-sm">{req}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    <section id="deadlines" className="scroll-mt-28">
+                                        <h3 className="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Dates & Deadlines</h3>
+                                        <div className="bg-white dark:bg-[#15202b] rounded-xl border border-[#e5e7eb] dark:border-gray-800 overflow-hidden">
+                                            <div className="flex flex-col md:flex-row md:items-center p-6 border-b border-[#e5e7eb] dark:border-gray-800 gap-4">
+                                                <div className="flex-1">
+                                                    <div className="flex items-center gap-3 mb-2">
+                                                        <span className="px-2 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold uppercase rounded">Recommended</span>
+                                                        <h4 className="text-lg font-bold dark:text-white">Early Action</h4>
+                                                    </div>
+                                                </div>
+                                                <div className="flex gap-8 md:px-8">
+                                                    <div><p className="text-xs text-[#617589] uppercase font-bold mb-1">Apply By</p><p className="text-[#111418] dark:text-white font-bold text-lg">Nov 1</p></div>
+                                                    <div><p className="text-xs text-[#617589] uppercase font-bold mb-1">Decision</p><p className="text-[#111418] dark:text-white font-bold text-lg">Jan 15</p></div>
+                                                </div>
+                                            </div>
+                                             <div className="flex flex-col md:flex-row md:items-center p-6 gap-4">
+                                                <div className="flex-1">
+                                                    <h4 className="text-lg font-bold dark:text-white">Regular Decision</h4>
+                                                </div>
+                                                <div className="flex gap-8 md:px-8">
+                                                    <div><p className="text-xs text-[#617589] uppercase font-bold mb-1">Apply By</p><p className="text-[#111418] dark:text-white font-bold text-lg">Jan 15</p></div>
+                                                    <div><p className="text-xs text-[#617589] uppercase font-bold mb-1">Decision</p><p className="text-[#111418] dark:text-white font-bold text-lg">Apr 1</p></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    
+                                    <section id="tuition" className="scroll-mt-28">
+                                         <h3 className="text-3xl font-bold mb-6 text-[#111418] dark:text-white">Tuition</h3>
+                                         <div className="bg-primary/5 rounded-xl p-6 mb-8 flex flex-col md:flex-row gap-6 items-center">
+                                            <div className="flex-1">
+                                                <h4 className="text-xl font-bold text-primary mb-2">Did you know?</h4>
+                                                <p className="text-[#111418] dark:text-white text-sm leading-relaxed">Over 70% of our students receive some form of financial aid.</p>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    <section id="faq" className="scroll-mt-28">
+                                        <h3 className="text-3xl font-bold mb-6 text-[#111418] dark:text-white">FAQ</h3>
+                                        <div className="flex flex-col gap-4">
+                                            <details className="group bg-white dark:bg-[#15202b] p-4 rounded-lg border border-[#e5e7eb] dark:border-gray-800 cursor-pointer">
+                                                <summary className="flex items-center justify-between font-bold text-lg dark:text-white list-none">
+                                                    Can I defer admission?
+                                                    <span className="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+                                                </summary>
+                                                <p className="text-[#617589] mt-3">Yes, accepted students may request to defer their enrollment for up to one year.</p>
+                                            </details>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 5: Student Life (ID: d7ef4ee28dff4097bf32f06e59c4a9d0)
+        const StudentLifePage = () => {
+            return (
+                <div className="flex flex-col min-h-screen">
+                    <Navigation />
+                    <div className="flex flex-col items-center">
+                        {/* Hero */}
+                        <div className="w-full max-w-[1280px] px-4 md:px-10 py-5">
+                            <div className="flex min-h-[560px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-center justify-center p-4 relative overflow-hidden" style={{backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOCRR-4RtBHWoH6zIv8g9-RxGTVWEWiZwIitH2gei0MoWOrClg37V9RaQA7HjBn8M3IKvUKgflHkocnb0MhkujOzO9OcaYMZor4yCGeEDF9P03eMzz6qiQQizIAmOyFj_BQSygGQ7fR0M2jV-l7B6YQvsy2uAG8jSyKe5EMfQeF1wr8i9UZINYdNyDq7r8XvzBACvpDolXithUX8nGYlOpbF1UQOWhcutoXhaFbJf24ofMJC30PeOta9iVJoNgN0LinplhsRSSWzs")'}}>
+                                <div className="flex flex-col gap-4 text-center max-w-[800px] z-10">
+                                    <h1 className="text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] drop-shadow-md">Life at Campus</h1>
+                                    <h2 className="text-white text-lg md:text-xl font-normal leading-relaxed drop-shadow-sm opacity-90">Find your community, your passion, and your home away from home.</h2>
+                                </div>
+                                <button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal hover:bg-blue-600 hover:scale-105 transition-all z-10 shadow-lg">Explore Campus</button>
+                            </div>
+                        </div>
+
+                        {/* Events Carousel */}
+                        <div className="w-full max-w-[1280px] px-4 md:px-10 py-8">
+                             <div className="flex items-center justify-between px-4 pb-6 pt-5">
+                                <h2 className="text-slate-900 dark:text-white text-[28px] font-bold">Campus Pulse</h2>
+                            </div>
+                            <div className="flex w-full overflow-x-auto scrollbar-hide px-4 py-3 gap-6 snap-x">
+                                {[
+                                    { date: '12', month: 'Apr', title: 'Spring Concert', bg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBKcKWv3Tt8ile26PFrpCLaRGZkzQsOQwrUOAdtmOfmgxN9RG0Ygj4oAUYOflvLTdFoVPf7VRcv4Vy-i4dfrvgKa89tkoIQPxVcehzntxhVY6wJY22O-CV7e3oReKZQNdYlvFsbMMnMLnDSoUPd0rqTs2xPn7E20LgXQ0HQrfTAz0HAotxHhXmBQJmKjQ2x6PDjcF3gkzJ_ExuryXdPAi2Logh1EfXm0e8yMMsv9IocGzMG9GqU_MyauqL8VypXOMe8bQ6tf8Pjo7Y', cat: 'Arts' },
+                                    { date: '14', month: 'Apr', title: 'Guest Lecture', bg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBnpOmvzEY0gaK9CC_bA85uVNkK_37A-6AnQm3tvmwCth0e543zcXWKGMfae-x9qQ9saxbDr4NvG4lDe5ViZuSmvio7YstIKvtGHlAHAhIvEkikbljEYOTKCcsyRsSZ7ytBPI2esxVbIUnJ8bvJ3l6r3jKkaTaNdxd7CpIS8GdMBBcgNUx9LZ14MVq-wQBJlOWwAEw_xIHQK-7PIsgm_LnmJ4ulHbQmDmEaIRZ76y34DCmYhprYerK-ND6TqrGhMOr7yILOUm0CrOo', cat: 'Academic' },
+                                    { date: '18', month: 'Apr', title: 'Basketball Game', bg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBTnLcAdEG2JSdMcBm68MQmhgaC08uqrUrxP9rIFWRbAm6KxKKzH2rpCPxx_qJwmvI2BB7ubPO0ODW1g3IxGUl5YY6la9Nxp-TS_V0jQHJhBc1g7tQFti-yUM16FPkEKmkjxYSfa1OEFsTfFtdwaNjgyK_XdWkYbpz29bAHbWcTzyGCROk8DYRVIwfZ-JbMjkwpd_UZNSktiZLWYQ6frcY1Ui8oR9jqzxx9I98-7U7LXV-1IMWPiQWKbpkwuIGkwwXEIu0eGkhPA9A', cat: 'Athletics' }
+                                ].map((evt, i) => (
+                                    <div key={i} className="flex flex-col min-w-[280px] md:min-w-[320px] gap-3 snap-start group cursor-pointer">
+                                        <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+                                            <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md z-10 shadow-sm flex flex-col items-center">
+                                                <span className="text-xs font-bold text-slate-500 uppercase">{evt.month}</span>
+                                                <span className="text-xl font-black text-slate-900">{evt.date}</span>
+                                            </div>
+                                            <div className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style={{backgroundImage: `url("${evt.bg}")`}}></div>
+                                        </div>
+                                        <div>
+                                            <p className="text-primary text-xs font-bold uppercase tracking-wider mb-1">{evt.cat}</p>
+                                            <h3 className="text-slate-900 dark:text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">{evt.title}</h3>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Clubs Section */}
+                        <div className="w-full max-w-[1280px] px-4 md:px-10 py-12">
+                             <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-10 shadow-sm border border-slate-100 dark:border-slate-800">
+                                <h2 className="text-slate-900 dark:text-white text-[28px] font-bold mb-8">Find Your Tribe</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {[
+                                        { name: "Robotics Club", icon: "smart_toy", color: "blue", desc: "Building the future, one bot at a time." },
+                                        { name: "Intramural Soccer", icon: "sports_soccer", color: "green", desc: "Casual and competitive leagues." },
+                                        { name: "Fine Arts Collective", icon: "brush", color: "purple", desc: "Community for painters and sculptors." }
+                                    ].map((club, i) => (
+                                        <div key={i} className="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+                                            <div className={`size-16 rounded-full bg-${club.color}-100 dark:bg-slate-800 flex items-center justify-center shrink-0`}>
+                                                <span className={`material-symbols-outlined text-${club.color}-600 text-3xl`}>{club.icon}</span>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">{club.name}</h3>
+                                                <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{club.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                             </div>
+                        </div>
+
+                        {/* Housing */}
+                         <div className="w-full bg-white dark:bg-slate-900 py-16">
+                            <div className="max-w-[1280px] mx-auto px-4 md:px-10 flex flex-col md:flex-row items-center gap-10">
+                                <div className="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl">
+                                    <img alt="Dorm" className="w-full h-[350px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3XUjN0zaNIjjx_o_Un1PKyPYpMqv05Skg4PFUCklJP_Zuj2OVoEdUcNtjws2JpTxQu0_x0c0rzu_tKNsad2JfzFMp_MhPnthKN0ehPsZWHhx9BwqitDImXAorm4TJtK23zp5hVxg1egKqZQdq02pc3wl_NYqpJHlAlP8lpSIXECQOqXS4TXC04UFb6E6ApIw_qE9Fh9LHpAqNYzwGy95wU59Lwk8Y6If2XRFPqQTeGqkCFlmStmCThs61-wakeC0WECriYUczZQ"/>
+                                </div>
+                                <div className="w-full md:w-1/2 flex flex-col gap-4">
+                                    <span className="text-primary font-bold tracking-wider uppercase text-sm">First-Year Living</span>
+                                    <h3 className="text-slate-900 dark:text-white text-3xl font-bold">Traditional Residence Halls</h3>
+                                    <p className="text-slate-600 dark:text-slate-300 text-lg">Experience the heart of campus life. Our residence halls are designed to foster friendships and provide immediate access to campus resources.</p>
+                                    <button className="w-fit px-6 py-3 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-colors">View Residence Halls</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // --- App Component ---
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/academics" element={<AcademicsPage />} />
+                        <Route path="/admissions" element={<AdmissionsPage />} />
+                        <Route path="/student-life" element={<StudentLifePage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

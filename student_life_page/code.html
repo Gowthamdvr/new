@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Life - College Demo</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- TopNavBar -->
+<div class="layout-container flex w-full flex-col bg-white dark:bg-background-dark border-b border-solid border-slate-200 dark:border-slate-800">
+<div class="flex justify-center">
+<div class="flex flex-col w-full max-w-[1280px]">
+<header class="flex items-center justify-between whitespace-nowrap px-4 md:px-10 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">College Demo</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Admissions</a>
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Academics</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Student Life</a>
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Research</a>
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Athletics</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 focus:border-none h-full placeholder:text-slate-500 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 transition-colors">
+<span class="truncate">Apply Now</span>
+</button>
+</div>
+</header>
+</div>
+</div>
+</div>
+<!-- Main Content Wrapper -->
+<div class="layout-container flex flex-col items-center">
+<!-- Hero Section -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 py-5">
+<div class="@container">
+<div class="@[480px]:p-4">
+<div class="flex min-h-[560px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 @[480px]:rounded-xl items-center justify-center p-4 relative overflow-hidden group" data-alt="Vibrant group of diverse college students laughing together on a sunny campus lawn" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOCRR-4RtBHWoH6zIv8g9-RxGTVWEWiZwIitH2gei0MoWOrClg37V9RaQA7HjBn8M3IKvUKgflHkocnb0MhkujOzO9OcaYMZor4yCGeEDF9P03eMzz6qiQQizIAmOyFj_BQSygGQ7fR0M2jV-l7B6YQvsy2uAG8jSyKe5EMfQeF1wr8i9UZINYdNyDq7r8XvzBACvpDolXithUX8nGYlOpbF1UQOWhcutoXhaFbJf24ofMJC30PeOta9iVJoNgN0LinplhsRSSWzs");'>
+<div class="flex flex-col gap-4 text-center max-w-[800px] z-10">
+<h1 class="text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] drop-shadow-md">
+                                    Life at Campus
+                                </h1>
+<h2 class="text-white text-lg md:text-xl font-normal leading-relaxed drop-shadow-sm opacity-90">
+                                    Find your community, your passion, and your home away from home. Experience a vibrant atmosphere designed for growth and connection.
+                                </h2>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 hover:scale-105 transition-all z-10 shadow-lg">
+<span class="truncate">Explore Campus</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Campus Pulse / Events Section -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 py-8">
+<div class="flex items-center justify-between px-4 pb-6 pt-5">
+<h2 class="text-slate-900 dark:text-white text-[28px] font-bold leading-tight tracking-[-0.015em]">Campus Pulse</h2>
+<a class="text-primary text-sm font-bold hover:underline flex items-center gap-1" href="#">View Calendar <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="flex w-full overflow-x-auto scrollbar-hide px-4 py-3 gap-6 snap-x">
+<!-- Event 1 -->
+<div class="flex flex-col min-w-[280px] md:min-w-[320px] gap-3 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md z-10 shadow-sm flex flex-col items-center">
+<span class="text-xs font-bold text-slate-500 uppercase">Apr</span>
+<span class="text-xl font-black text-slate-900">12</span>
+</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Outdoor music concert stage with bright lights and crowd at night" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKcKWv3Tt8ile26PFrpCLaRGZkzQsOQwrUOAdtmOfmgxN9RG0Ygj4oAUYOflvLTdFoVPf7VRcv4Vy-i4dfrvgKa89tkoIQPxVcehzntxhVY6wJY22O-CV7e3oReKZQNdYlvFsbMMnMLnDSoUPd0rqTs2xPn7E20LgXQ0HQrfTAz0HAotxHhXmBQJmKjQ2x6PDjcF3gkzJ_ExuryXdPAi2Logh1EfXm0e8yMMsv9IocGzMG9GqU_MyauqL8VypXOMe8bQ6tf8Pjo7Y");'></div>
+</div>
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">Arts &amp; Culture</p>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Spring Concert Series</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Quad Lawn • 7:00 PM</p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex flex-col min-w-[280px] md:min-w-[320px] gap-3 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md z-10 shadow-sm flex flex-col items-center">
+<span class="text-xs font-bold text-slate-500 uppercase">Apr</span>
+<span class="text-xl font-black text-slate-900">14</span>
+</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Professor giving a lecture in a large modern auditorium" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnpOmvzEY0gaK9CC_bA85uVNkK_37A-6AnQm3tvmwCth0e543zcXWKGMfae-x9qQ9saxbDr4NvG4lDe5ViZuSmvio7YstIKvtGHlAHAhIvEkikbljEYOTKCcsyRsSZ7ytBPI2esxVbIUnJ8bvJ3l6r3jKkaTaNdxd7CpIS8GdMBBcgNUx9LZ14MVq-wQBJlOWwAEw_xIHQK-7PIsgm_LnmJ4ulHbQmDmEaIRZ76y34DCmYhprYerK-ND6TqrGhMOr7yILOUm0CrOo");'></div>
+</div>
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">Academic</p>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Guest Lecture: Dr. Smith</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Science Hall • 2:00 PM</p>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex flex-col min-w-[280px] md:min-w-[320px] gap-3 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md z-10 shadow-sm flex flex-col items-center">
+<span class="text-xs font-bold text-slate-500 uppercase">Apr</span>
+<span class="text-xl font-black text-slate-900">18</span>
+</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Students cheering at a college basketball game" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTnLcAdEG2JSdMcBm68MQmhgaC08uqrUrxP9rIFWRbAm6KxKKzH2rpCPxx_qJwmvI2BB7ubPO0ODW1g3IxGUl5YY6la9Nxp-TS_V0jQHJhBc1g7tQFti-yUM16FPkEKmkjxYSfa1OEFsTfFtdwaNjgyK_XdWkYbpz29bAHbWcTzyGCROk8DYRVIwfZ-JbMjkwpd_UZNSktiZLWYQ6frcY1Ui8oR9jqzxx9I98-7U7LXV-1IMWPiQWKbpkwuIGkwwXEIu0eGkhPA9A");'></div>
+</div>
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">Athletics</p>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Homecoming Basketball Game</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Main Arena • 6:30 PM</p>
+</div>
+</div>
+<!-- Event 4 -->
+<div class="flex flex-col min-w-[280px] md:min-w-[320px] gap-3 snap-start group cursor-pointer">
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-md z-10 shadow-sm flex flex-col items-center">
+<span class="text-xs font-bold text-slate-500 uppercase">Apr</span>
+<span class="text-xl font-black text-slate-900">22</span>
+</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Students displaying robots at a technology fair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpY4_STtUqgloxPvWX4VcT_Rk8fe19ThIRN4iDtvtyazXRZmnsZSWs9i-j0pl96sLCclsNGMfMJX415SToDtdU0quutSaZQTk0fzDZ9ckP6FPNZetzXT9OQPaZpt5MiskvB7RfNG3Qxu98qXq7MvSQRv2MiKqkKm4vrw-V1Q3niqlesjs1ldeS29fF3LJCvj6YCOTqvufDkmjl5twMogHxBEozDhhCoN_r1yOjMsFW1kfRh-hW2hCqXt2L9thvfqXyOBUr2I-ZgJ4");'></div>
+</div>
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">Innovation</p>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight group-hover:text-primary transition-colors">Annual Tech Fair</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Student Center • 10:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Student Organizations / Clubs Section -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 py-12">
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-10 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h2 class="text-slate-900 dark:text-white text-[28px] font-bold leading-tight tracking-[-0.015em] mb-2">Find Your Tribe</h2>
+<p class="text-slate-500 dark:text-slate-400">Browse over 200 student-led organizations.</p>
+</div>
+<div class="flex w-full md:w-auto gap-3">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-primary" placeholder="Search clubs..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-2 mb-8">
+<button class="px-4 py-2 rounded-full bg-primary text-white text-sm font-bold">All</button>
+<button class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Academic</button>
+<button class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Sports</button>
+<button class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Arts</button>
+<button class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition-colors">Community Service</button>
+</div>
+<!-- Club Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Club Card 1 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-blue-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl">smart_toy</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">Robotics Club</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">Building the future, one bot at a time. Join us for weekly workshops and competitions.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Academic</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Technology</span>
+</div>
+</div>
+</div>
+<!-- Club Card 2 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-green-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600 text-3xl">sports_soccer</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">Intramural Soccer</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">Casual and competitive leagues for all skill levels. Seasonal tournaments available.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Sports</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Co-ed</span>
+</div>
+</div>
+</div>
+<!-- Club Card 3 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-purple-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-purple-600 text-3xl">brush</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">Fine Arts Collective</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">A community for painters, sculptors, and digital artists to collaborate and exhibit.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Arts</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Creative</span>
+</div>
+</div>
+</div>
+<!-- Club Card 4 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-orange-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-orange-600 text-3xl">mic</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">Debate Society</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">Sharpen your rhetoric and critical thinking skills. We travel for national competitions.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Academic</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Travel</span>
+</div>
+</div>
+</div>
+<!-- Club Card 5 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-teal-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-teal-600 text-3xl">eco</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">EcoAction</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">Promoting sustainability on campus through gardening, recycling drives, and advocacy.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Service</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Green</span>
+</div>
+</div>
+</div>
+<!-- Club Card 6 -->
+<div class="group flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-md transition-all cursor-pointer bg-white dark:bg-slate-900">
+<div class="size-16 rounded-full bg-indigo-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-indigo-600 text-3xl">sports_esports</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-slate-900 dark:text-white font-bold text-lg group-hover:text-primary transition-colors">Esports League</h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mt-1">Competitive gaming across multiple titles. Join our teams or play casually in the lab.</p>
+<div class="flex items-center gap-2 mt-3">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Gaming</span>
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-300">Social</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full flex justify-center mt-8">
+<button class="px-6 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Load More Organizations</button>
+</div>
+</div>
+</div>
+<!-- Housing Options Split View -->
+<div class="w-full bg-white dark:bg-slate-900 py-16">
+<div class="layout-container flex justify-center w-full">
+<div class="max-w-[1280px] w-full px-4 md:px-10 flex flex-col gap-16">
+<div class="text-center mb-4">
+<h2 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] mb-4">Your Home Away from Home</h2>
+<p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Whether you prefer the traditional dorm experience or modern apartment living, we have spaces designed for comfort and community.</p>
+</div>
+<!-- Option 1: Dorms -->
+<div class="flex flex-col md:flex-row items-center gap-10 lg:gap-16">
+<div class="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl">
+<img alt="Bright and tidy modern college dormitory room with two beds and desks" class="w-full h-[350px] object-cover hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3XUjN0zaNIjjx_o_Un1PKyPYpMqv05Skg4PFUCklJP_Zuj2OVoEdUcNtjws2JpTxQu0_x0c0rzu_tKNsad2JfzFMp_MhPnthKN0ehPsZWHhx9BwqitDImXAorm4TJtK23zp5hVxg1egKqZQdq02pc3wl_NYqpJHlAlP8lpSIXECQOqXS4TXC04UFb6E6ApIw_qE9Fh9LHpAqNYzwGy95wU59Lwk8Y6If2XRFPqQTeGqkCFlmStmCThs61-wakeC0WECriYUczZQ"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col gap-4">
+<span class="text-primary font-bold tracking-wider uppercase text-sm">First-Year Living</span>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold">Traditional Residence Halls</h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                                    Experience the heart of campus life. Our residence halls are designed to foster friendships and provide immediate access to campus resources. Features include shared lounges, study rooms, and high-speed internet.
+                                </p>
+<ul class="grid grid-cols-2 gap-3 mt-2 mb-4">
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Meal Plan Included</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> 24/7 Security</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Community Events</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Roommate Matching</li>
+</ul>
+<button class="w-fit px-6 py-3 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-colors">View Residence Halls</button>
+</div>
+</div>
+<!-- Option 2: Apartments -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-10 lg:gap-16">
+<div class="w-full md:w-1/2 rounded-2xl overflow-hidden shadow-xl">
+<img alt="Spacious modern apartment living room with sofa and large window" class="w-full h-[350px] object-cover hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe3wS0e7hue5bV3GDqwWAY5ACLZ8UdIy8D-PQxk2szL6gL1S9HQ7GJyNVh4WoTc3zcE-VyF04NUjxP1mm77uZzZSIlh79mujCTPW24WHSuSEdoNXNLw2nNe3aA_QqbpNs_49Y2Ati1lcwFftdvLUcCv20RweYh-vN1TcQ7XCMyB9as4nixi-cK_DH8E0kGL2mcj37C2jMyA6xKvIOw0T1GZoqE8FoO88SO00vGHhJ7_4dbZAmPKEOgwviFWngm3z4Y0RpXhtl36xI"/>
+</div>
+<div class="w-full md:w-1/2 flex flex-col gap-4">
+<span class="text-primary font-bold tracking-wider uppercase text-sm">Upperclass &amp; Graduate</span>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold">Campus Apartments</h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                                    Enjoy more independence with our fully furnished apartment suites. Perfect for upperclass students who want to cook their own meals and have private bedrooms while staying connected to the campus vibe.
+                                </p>
+<ul class="grid grid-cols-2 gap-3 mt-2 mb-4">
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Full Kitchens</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Private Bedrooms</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> In-unit Laundry</li>
+<li class="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Fitness Center</li>
+</ul>
+<button class="w-fit px-6 py-3 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-colors">Explore Apartments</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Support Services -->
+<div class="w-full max-w-[1280px] px-4 md:px-10 py-16">
+<div class="text-center mb-12">
+<h2 class="text-slate-900 dark:text-white text-[28px] font-bold leading-tight tracking-[-0.015em] mb-3">We're Here For You</h2>
+<p class="text-slate-500 dark:text-slate-400">Comprehensive support services to ensure you thrive academically, physically, and mentally.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+<!-- Service 1 -->
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-all group">
+<div class="size-14 rounded-full bg-red-50 dark:bg-red-900/20 text-red-500 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">health_and_safety</span>
+</div>
+<h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2">Health Services</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Walk-in clinic and primary care for all students.</p>
+</div>
+<!-- Service 2 -->
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-all group">
+<div class="size-14 rounded-full bg-blue-50 dark:bg-blue-900/20 text-primary mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2">Counseling</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Confidential mental health support and therapy.</p>
+</div>
+<!-- Service 3 -->
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-all group">
+<div class="size-14 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-500 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2">Academic Tutoring</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Peer tutoring and writing center assistance.</p>
+</div>
+<!-- Service 4 -->
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-all group">
+<div class="size-14 rounded-full bg-green-50 dark:bg-green-900/20 text-green-500 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">work</span>
+</div>
+<h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2">Career Center</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Internship placement and resume building.</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10">
+<div class="max-w-[1280px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between gap-10">
+<div class="flex flex-col gap-4 max-w-sm">
+<div class="flex items-center gap-2 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold">College Demo</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                            Empowering students to achieve their dreams through education, community, and innovation.
+                        </p>
+<div class="flex gap-4 mt-2">
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">group</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div class="flex flex-wrap gap-10 md:gap-20">
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-slate-900 dark:text-white">Quick Links</h4>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Admissions</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Academics</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Campus Map</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Directory</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-slate-900 dark:text-white">Student Life</h4>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Clubs &amp; Orgs</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Housing</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Dining</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Health &amp; Wellness</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-slate-900 dark:text-white">Contact</h4>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary" href="#">info@collegedemo.edu</a>
+<span class="text-sm text-slate-500 dark:text-slate-400">(555) 123-4567</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">123 University Blvd<br/>College Town, ST 12345</span>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto px-4 md:px-10 mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<p class="text-xs text-slate-400">© 2023 College Demo. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="text-xs text-slate-400 hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-xs text-slate-400 hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>
